@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Agri Response Palette - Professional & Organic */
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+
+  /* Base Colors - HSL Space Separated */
+  --background: 74 62% 95%;     /* #F9FBE7 - Off-white / light beige */
+  --foreground: 120 45% 15%;    /* Dark Greenish Black for text */
+
+  /* Primary: Earth Green #2E7D32 -> HSL(123, 46%, 34%) */
+  --primary: 123 46% 34%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Leaf Green #66BB6A -> HSL(122, 39%, 57%) */
+  --secondary: 122 39% 57%;
+  --secondary-foreground: 123 46% 15%;
+
+  /* Accent: Soil Brown #8D6E63 -> HSL(16, 17%, 47%) */
+  --accent: 16 17% 47%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Muted / Surface Colors */
+  --muted: 74 30% 90%;
+  --muted-foreground: 123 20% 40%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 120 45% 15%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 120 45% 15%;
+  
+  --border: 123 20% 85%;
+  --input: 123 20% 85%;
+  --ring: 123 46% 34%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply tracking-tight font-semibold text-primary;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 rounded-lg px-6 py-3 font-medium;
+  }
+
+  .card-premium {
+    @apply bg-card border border-border/50 shadow-md hover:shadow-lg transition-shadow duration-300 rounded-xl;
+  }
+}
